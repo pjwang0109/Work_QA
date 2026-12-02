@@ -1,1 +1,16 @@
+<label class="form-check-label ml-3">
+            <input type="checkbox" class="form-check-input mr-2 chequesCheck">
+            就本人於  貴行
+            <input type="text" class="form-control mx-2 chequesBranch">分行開立之  支票  存款第
+            <input type="text" class="form-control mx-2" disabled>號帳戶
+        </label>
 
+        <label class="form-check-label ml-3">按
+            <input type="radio" class="form-check-input mx-2 chequesMaturity_1" name="chequesMaturity">每期（含到期）或
+            <input type="radio" class="form-check-input mx-2 chequesMaturity_2" name="chequesMaturity"  checked>每期（含到期及提前）
+        </label>
+
+
+
+為什麼input.chequesCheck我可以點選內部文字就能讓此input勾選
+但chequesMaturity_2卻不行點選內部文字(每期（含到期及提前）)呢
