@@ -1,16 +1,83 @@
-<label class="form-check-label ml-3">
+<!-- 約據-委託書 (ENTRUSTMENT_LETTER) 內容，外框由 ic_shell.html 提供 -->
+
+<!-- ic 開頭的 class 是共用欄位：由頁面上的資料帶入，說明見 individualContractConfig.js 的「個別契約-共用欄位」 -->
+<!-- 點選並連動: 當我點選【連帶保證人】時，【連帶保證人住址】(icPersonAddress) -->
+
+<!-- 新增類別時，直接帶入:【借款人】(icBorrowerName)、【帳號】(icAccountNo)、【支存委扣帳號】() 、【存款類別】() 、【委扣帳號】() -->
+
+<div class="form-group form-inline my-3 icPersonGroup">
+    <span class="mr-2">委託人：</span>
+    <select class="form-control mr-2 icPerson">
+        <option value="">請選擇</option>
+    </select>
+    <input type="text" class="form-control col-4 icPersonName" placeholder="" value="" disabled>
+</div>
+
+<div class="form-group form-inline my-3">
+    <span class="mr-2">借款人：</span>
+    <!-- 加上 icBorrowerName，共用程式自動帶入借款人(身分別0) -->
+    <input type="text" class="form-control col-3 icBorrowerName" value="" disabled>
+</div>
+
+
+<div class="form-group form-inline my-3">
+    <span>向  貴行</span>
+    <input type="text" class="form-control mx-2 branch_EL">
+    <span>分行借款</span>
+</div>
+
+<div class="form-group form-inline my-3">
+    <span class="mr-2">帳號：</span>
+    <input type="text" class="form-control col-3 icAccountNo" value="" disabled>
+</div>
+
+<div class="entrustmentRadioDiv my-3">
+    <div class="form-group form-inline my-2 ml-4">
+        <label class="form-check-label ml-3">
             <input type="checkbox" class="form-check-input mr-2 chequesCheck">
             就本人於  貴行
             <input type="text" class="form-control mx-2 chequesBranch">分行開立之  支票  存款第
             <input type="text" class="form-control mx-2" disabled>號帳戶
         </label>
+    </div>
 
+    <div class="form-group form-inline my-2 ml-5">
         <label class="form-check-label ml-3">按
-            <input type="radio" class="form-check-input mx-2 chequesMaturity_1" name="chequesMaturity">每期（含到期）或
-            <input type="radio" class="form-check-input mx-2 chequesMaturity_2" name="chequesMaturity"  checked>每期（含到期及提前）
+            <input type="radio" class="form-check-input mx-2 chequesMaturity_1" name="chequesMaturity">
+            每期（含到期）或
         </label>
+        <label class="form-check-label ml-3">
+            <input type="radio" class="form-check-input mx-2 chequesMaturity_2" name="chequesMaturity" checked>
+            每期（含到期及提前）
+        </label>
+    </div>
 
+    <div class="form-group form-inline my-2 ml-4">
+        <label class="form-check-label ml-3">
+            <input type="checkbox" class="form-check-input mr-2 currentCheck">就本人於  貴行
+            <input type="text" class="form-control mx-2 currentBranch">分行開立之
+            <select class="form-control mx-2 icDepositType">
+                <option value="">請選擇</option>
+            </select>存款第
+            <input type="text" class="form-control mx-2 icEntrustAccount" disabled>號帳戶
+        </label>
+    </div>
 
+    <div class="form-group form-inline my-2 ml-5">
+        <label class="form-check-label ml-3">按
+            <input type="radio" class="form-check-input mx-2 currentMaturity_1" name="currentMaturity">
+            每期（含到期）或
+        </label>
+        <label class="form-check-label ml-3">
+            <input type="radio" class="form-check-input mx-2 currentMaturity_2" name="currentMaturity" checked>
+            每期（含到期及提前）
+        </label>
+    </div>
 
-為什麼input.chequesCheck我可以點選內部文字就能讓此input勾選
-但chequesMaturity_2卻不行點選內部文字(每期（含到期及提前）)呢
+</div>
+
+<div class="form-group form-inline my-2 mt-4">
+    <span>※本約定書簽章：</span>
+    <span class="ml-1">( 章*</span>
+    <input type="text" class="form-control mx-2 seal1 col-1" value="" maxlength="2">)
+</div>
