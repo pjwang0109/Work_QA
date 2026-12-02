@@ -1,18 +1,87 @@
-<div class="loanGuaranteePersonList my-3">
-    <!-- 第一組：把「連帶保證人」與「住址」包在同一個 .icPersonGroup 內，共用程式才能帶出 .icPersonAddress -->
-    <div class="icPersonGroup loanGuRow" data-types="6">
-        <div class="form-group form-inline my-3">
-            <span class="mr-2">連帶保證人：</span>
-            <select class="form-control mr-2 icPerson">
-                <option value="">請選擇</option>
-            </select>
-            <input type="text" class="form-control col-3 icPersonName" value="" disabled>
-            <button type="button" class="ml-2 btn btn-info addGuPersonAddressBtn" onclick="addGuPersonAddressBtn(this)">+</button>
-        </div>
 
-        <div class="form-group form-inline my-2">
-            <span class="mr-2">住址：</span>
-            <input type="text" class="form-control col-9 icPersonAddress" disabled>
-        </div>
+<div class="form-group form-inline my-3 icPersonGroup">
+    <span class="mr-2">委託人：</span>
+    <select class="form-control mr-2 icPerson">
+        <option value="">請選擇</option>
+    </select>
+    <input type="text" class="form-control col-4 icPersonName" placeholder="" value="" disabled>
+</div>
+
+<div class="form-group form-inline my-3">
+    <span class="mr-2">借款人：</span>
+    <!-- 共用程式自動帶入借款人（身分別代碼 0） -->
+    <input type="text" class="form-control col-3 icBorrowerName" value="" disabled>
+</div>
+
+<div class="form-group form-inline my-3">
+    <span>向 貴行</span>
+    <input type="text" class="form-control mx-2 branch_EL" value="">
+    <span>分行借款</span>
+</div>
+
+<div class="form-group form-inline my-3">
+    <span class="mr-2">帳號：</span>
+    <input type="text" class="form-control col-3 icAccountNo" value="" disabled>
+</div>
+
+<div class="entrustmentRadioDiv my-3">
+    <!-- 1. 支票存款 -->
+    <div class="form-group form-inline my-2 ml-4">
+        <label class="form-check-label ml-3">
+            <input type="checkbox" class="form-check-input mr-2 chequesCheck">
+            就本人於 貴行
+        </label>
+        <input type="text" class="form-control mx-2 chequesBranch" value="">
+        <span>分行開立之 支票 存款第</span>
+        <input type="text" class="form-control mx-2 icChequesAccount" value="" disabled>
+        <span>號帳戶</span>
     </div>
+
+    <div class="form-group form-inline my-2 ml-5">
+        <span class="ml-3">按</span>
+        <label class="form-check-label mx-2">
+            <input type="radio" class="form-check-input mr-1 chequesMaturity_1" name="chequesMaturity" value="1">
+            每期（含到期）
+        </label>
+        <span>或</span>
+        <label class="form-check-label mx-2">
+            <input type="radio" class="form-check-input mr-1 chequesMaturity_2" name="chequesMaturity" value="2" checked>
+            每期（含到期及提前）
+        </label>
+    </div>
+
+    <!-- 2. 其他存款（活存/綜存等） -->
+    <div class="form-group form-inline my-2 ml-4">
+        <label class="form-check-label ml-3">
+            <input type="checkbox" class="form-check-input mr-2 currentCheck">
+            就本人於 貴行
+        </label>
+        <input type="text" class="form-control mx-2 currentBranch" value="">
+        <span>分行開立之</span>
+        <select class="form-control mx-2 icDepositType">
+            <option value="">請選擇</option>
+        </select>
+        <span>存款第</span>
+        <input type="text" class="form-control mx-2 icEntrustAccount" value="" disabled>
+        <span>號帳戶</span>
+    </div>
+
+    <div class="form-group form-inline my-2 ml-5">
+        <span class="ml-3">按</span>
+        <label class="form-check-label mx-2">
+            <input type="radio" class="form-check-input mr-1 currentMaturity_1" name="currentMaturity" value="1">
+            每期（含到期）
+        </label>
+        <span>或</span>
+        <label class="form-check-label mx-2">
+            <input type="radio" class="form-check-input mr-1 currentMaturity_2" name="currentMaturity" value="2" checked>
+            每期（含到期及提前）
+        </label>
+    </div>
+</div>
+
+<div class="form-group form-inline my-2 mt-4">
+    <span>※本約定書簽章：</span>
+    <span class="ml-1">( 章*</span>
+    <input type="text" class="form-control mx-2 seal1 col-1" value="" maxlength="2">)
 </div>
