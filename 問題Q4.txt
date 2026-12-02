@@ -1,9 +1,4 @@
-<!-- 約據-委託書 (ENTRUSTMENT_LETTER) 內容，外框由 ic_shell.html 提供 -->
-
-<!-- ic 開頭的 class 是共用欄位：由頁面上的資料帶入，說明見 individualContractConfig.js 的「個別契約-共用欄位」 -->
-<!-- 點選並連動: 當我點選【連帶保證人】時，【連帶保證人住址】(icPersonAddress) -->
-
-<!-- 新增類別時，直接帶入:【借款人】(icBorrowerName)、【帳號】(icAccountNo)、【支存委扣帳號】() 、【存款類別】() 、【委扣帳號】() -->
+請幫我完整修改
 
 <div class="form-group form-inline my-3 icPersonGroup">
     <span class="mr-2">委託人：</span>
