@@ -1,6 +1,8 @@
+我剛寫錯了
+
 在.icDepositType下拉選單 
 當我點選value=1 我想要帶入 $("#otherCommonTermsDiv")的.currentAcc
-當我點選value=2 我想要帶入 $("#otherCommonTermsDiv")的.chequesAcc
+當我點選value=2 我想要帶入 $("#otherCommonTermsDiv")的.currentAcc
 當我點選value=3 我想要帶入 $("#otherCommonTermsDiv")的.forexAcc
 要怎麼寫他的JS
 
