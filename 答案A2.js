@@ -4,7 +4,7 @@ function icRefreshEntrustAccount($card) {
     const $source = $("#otherCommonTermsDiv");
     const accSelectorMap = {
         "1": ".currentAcc", // 活期
-        "2": ".chequesAcc", // 活期儲蓄
+        "2": ".currentAcc", // 活期儲蓄
         "3": ".forexAcc"    // 外匯活期
     };
 
@@ -22,8 +22,8 @@ function icBindEntrustmentEvents() {
         icRefreshEntrustAccount($(this).closest(".indivdualC_TableList"));
     });
 
-    // 2. 上方 #otherCommonTermsDiv 內的這三個帳號欄位被修改時，同步更新所有委託書卡片
-    $(document).on("input change", "#otherCommonTermsDiv .currentAcc, #otherCommonTermsDiv .chequesAcc, #otherCommonTermsDiv .forexAcc", function () {
+    // 2. 上方 #otherCommonTermsDiv 內的 .currentAcc 或 .forexAcc 修改時，同步更新所有委託書卡片
+    $(document).on("input change", "#otherCommonTermsDiv .currentAcc, #otherCommonTermsDiv .forexAcc", function () {
         $(cardSelector).each(function () {
             icRefreshEntrustAccount($(this));
         });
