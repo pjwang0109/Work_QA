@@ -1,35 +1,15 @@
-LOAN_RECEIPT: {
-        name: "借據",
-        categories: ["BASIC"],
-        fill: icLoanReceiptFill,
-        collect: icLoanReceiptCollect
-    }
+在.icDepositType下拉選單 
+當我點選value=1 我想要帶入 $("#otherCommonTermsDiv")的.currentAcc
+當我點選value=2 我想要帶入 $("#otherCommonTermsDiv")的.chequesAcc
+當我點選value=3 我想要帶入 $("#otherCommonTermsDiv")的.forexAcc
+要怎麼寫他的JS
 
-這是新的類別(借據) html 請幫我寫icLoanReceiptFill
-<div class="form-group form-inline my-3">
-    <span>一、借款金額：新臺幣</span>
-    <input type="text" class="form-control mx-2 col-3 loanAmount" value="" onblur="set_money_Thousands(this)">
-    <span>元整</span>
-</div>
-
-<div class="form-group form-inline justify-content-between">
-    <span class="mr-2">三、借款本息償還方法：</span>
-    <button type="button" class="btn btn-info loanRepaymentBtn" style="margin-right: 65px;" onclick="opentSmart_LOAN_RECEIPT(this)">智慧文字</button>
-</div>
-
-<div class="form-group form-inline my-3">
-    <textarea class="form-control loanTextbox mx-3 col-11" name="loanTextbox" id="ic_loanTextbox" rows="4"></textarea>
-</div>
-
-<div class="form-group form-inline my-3">
-    <span>四、本約之利息，按下列約定借款利率計付：</span>
-</div>
-
-<div class="form-group form-inline my-3">
-    <span>選擇利率型式：</span>
-    <select class="form-control ml-2 loanRate">
-        <option value="">利率TYPE 1</option>
+<div class="form-group form-inline my-3 icPersonGroup">
+    <span class="mr-2">委託人：</span>
+    <select class="form-control mr-2 icPerson">
+        <option value="">請選擇</option>
     </select>
+    <input type="text" class="form-control col-4 icPersonName" placeholder="" value="" disabled>
 </div>
 
 <div class="form-group form-inline my-3">
@@ -38,35 +18,74 @@ LOAN_RECEIPT: {
     <input type="text" class="form-control col-3 icBorrowerName" value="" disabled>
 </div>
 
+
 <div class="form-group form-inline my-3">
-    <span class="mr-2">住址：</span>
-    <input type="text" class="form-control col-9 icBorrowerAddress" disabled>
-</div>
-
-<div class="loanGuaranteePersonList my-3">
-    <div class="form-group form-inline my-3 icPersonGroup" data-types="6">
-        <span class="mr-2">連帶保證人：</span>
-        <select class="form-control mr-2 icPerson">
-            <option value="">請選擇</option>
-        </select>
-        <input type="text" class="form-control col-3 icPersonName" value="" disabled>
-        <button type="button" class="ml-2 btn btn-info addGuPersonAddressBtn" onclick="addGuPersonAddressBtn(this)">+</button>
-    </div>
-
-    <div class="form-group form-inline my-2">
-        <span class="mr-2">住址：</span>
-        <input type="text" class="form-control col-9 icPersonAddress" disabled>
-    </div>
+    <span>向  貴行</span>
+    <input type="text" class="form-control mx-2 branch_EL">
+    <span>分行借款</span>
 </div>
 
 <div class="form-group form-inline my-3">
     <span class="mr-2">帳號：</span>
-    <input type="text" class="form-control col-3 icAccountNo" value="" disabled>
+    <input type="text" class="form-control col-3 icAccountNo" disabled>
 </div>
 
-<div class="form-group form-inline my-3">
-    <span class="mr-2">核准號碼：</span>
-    <input type="text" class="form-control col-3 icApprovalNum" value="" disabled>
+<div class="entrustmentRadioDiv my-3">
+    <div class="form-group form-inline my-2 ml-4">
+        <label class="form-check-label ml-3">
+            <input type="checkbox" class="form-check-input mr-2 chequesCheck" value="1">
+            就本人於  貴行
+        </label>
+        <input type="text" class="form-control mx-2 chequesBranch">
+        <span>分行開立之  支票  存款第</span>
+        <input type="text" class="form-control mx-2 icChequesAccount" disabled>
+        <span>號帳戶</span>
+    </div>
+
+    <div class="form-group form-inline my-2 ml-5">
+        <span class="ml-3">按</span>
+        <label class="form-check-label ml-2">
+            <input type="radio" class="form-check-input mr-1 chequesMaturity_Cheque_1" name="chequesMaturity" value="0">
+            每期（含到期）
+        </label>
+        <span>或</span>
+        <label class="form-check-label ml-2">
+            <input type="radio" class="form-check-input mr-1 chequesMaturity_Cheque_2" name="chequesMaturity" value="1">
+            每期（含到期及提前）
+        </label>
+    </div>
+
+    <div class="form-group form-inline my-2 ml-4">
+        <label class="form-check-label ml-3">
+            <input type="checkbox" class="form-check-input mr-2 currentCheck" value="1">
+            就本人於  貴行
+        </label>
+        <input type="text" class="form-control mx-2 currentBranch">
+        <span>分行開立之</span>
+        <select class="form-control mx-2 icDepositType">
+            <option value="0">請選擇</option>
+            <option value="1">活期</option>
+            <option value="2">活期儲蓄</option>
+            <option value="3">外匯活期</option>
+        </select>
+        <span>存款第</span>
+        <input type="text" class="form-control mx-2 icEntrustAccount" disabled>
+        <span>號帳戶</span>
+    </div>
+
+    <div class="form-group form-inline my-2 ml-5">
+        <span class="ml-3">按</span>
+        <label class="form-check-label ml-2">
+            <input type="radio" class="form-check-input mr-1 currentMaturity_Deposit_1" name="currentMaturity" value="0">
+            每期（含到期）
+        </label>
+        <span>或</span>
+        <label class="form-check-label ml-2">
+            <input type="radio" class="form-check-input mr-1 currentMaturity_Deposit_2" name="currentMaturity" value="1">
+            每期（含到期及提前）
+        </label>
+    </div>
+
 </div>
 
 <div class="form-group form-inline my-2 mt-4">
@@ -74,28 +93,3 @@ LOAN_RECEIPT: {
     <span class="ml-1">( 章*</span>
     <input type="text" class="form-control mx-2 seal1 col-1" value="" maxlength="2">)
 </div>
-
-
-我的icLoanReceiptFill要包含 .loanAmount .loanTextbox .loanRate .icPerson
-然後 icPerson是陣列 他會因為addGuPersonAddressBtn新增[連帶保證人和住址]區塊 如下
-<div class="loanGuaranteePersonList my-3">
-    <div class="form-group form-inline my-3 icPersonGroup" data-types="6">
-        <span class="mr-2">連帶保證人：</span>
-        <select class="form-control mr-2 icPerson">
-            <option value="">請選擇</option>
-        </select>
-        <input type="text" class="form-control col-3 icPersonName" value="" disabled>
-        <button type="button" class="ml-2 btn btn-info addGuPersonAddressBtn" onclick="addGuPersonAddressBtn(this)">+</button>
-    </div>
-
-    <div class="form-group form-inline my-2">
-        <span class="mr-2">住址：</span>
-        <input type="text" class="form-control col-9 icPersonAddress" disabled>
-    </div>
-</div>
-請參考我之前給你的icJointGuaranteeFixedTermFill來寫
-
-
-
-
-
