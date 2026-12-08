@@ -1,17 +1,20 @@
-我剛寫錯了
-
-在.icDepositType下拉選單 
-當我點選value=1 我想要帶入 $("#otherCommonTermsDiv")的.currentAcc
-當我點選value=2 我想要帶入 $("#otherCommonTermsDiv")的.currentAcc
-當我點選value=3 我想要帶入 $("#otherCommonTermsDiv")的.forexAcc
-要怎麼寫他的JS
-
-<div class="form-group form-inline my-3 icPersonGroup">
+這是現在的html:
+<!-- <div class="form-group form-inline my-3 icPersonGroup">
     <span class="mr-2">委託人：</span>
     <select class="form-control mr-2 icPerson">
         <option value="">請選擇</option>
     </select>
     <input type="text" class="form-control col-4 icPersonName" placeholder="" value="" disabled>
+</div> -->
+
+<div class="entrustmentPersonList my-3">
+    <div class="form-group form-inline my-2 icPersonGroup">
+        <span class="mr-2">委託人：</span>
+        <select class="form-control mr-2 icPerson">
+            <option value="">請選擇</option>
+        </select>
+        <input type="text" class="form-control col-4 icPersonName" placeholder="" value="" disabled>
+    </div>
 </div>
 
 <div class="form-group form-inline my-3">
@@ -65,7 +68,7 @@
         <input type="text" class="form-control mx-2 currentBranch">
         <span>分行開立之</span>
         <select class="form-control mx-2 icDepositType">
-            <option value="0">請選擇</option>
+            <option value="">請選擇</option>
             <option value="1">活期</option>
             <option value="2">活期儲蓄</option>
             <option value="3">外匯活期</option>
@@ -95,3 +98,28 @@
     <span class="ml-1">( 章*</span>
     <input type="text" class="form-control mx-2 seal1 col-1" value="" maxlength="2">)
 </div>
+
+
+我要儲存的資料有九個 要怎麼寫
+//7委託書-暫存取值（S060001037 的 data）
+function icEntrustmentLetterCollect($card) { 
+    const idList = [];
+    $card.find(".entrustmentPersonList .icPersonGroup").each(function (idx) {
+        const personId = icGetPerson($card, idx);
+        if (personId) {
+            idList.push(personId);
+        }
+    });
+
+    return {
+        "id": idList,
+        "branch": $card.find(".branch_EL").val() || "",
+        // "chequesCheck":
+        "chequesBranch": $card.find(".chequesBranch").val() || "",
+        // "chequesMaturit": 
+        // "currentCheck": ,
+        "currentBranch": $card.find(".currentBranch").val() || "",
+        "currentType": $card.find(".icDepositType").val() || "",
+        // "currentMaturity": 
+    };
+}
