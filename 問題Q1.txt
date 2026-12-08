@@ -1,8 +1,134 @@
-我的這兩行好像寫錯了 不用寫value="1"
+這是我的新類別
+請幫我寫 icCorporateFeeScheduleFill
 
-<input type="checkbox" class="form-check-input mr-2 chequesCheck" value="1">
-<input type="checkbox" class="form-check-input mr-2 currentCheck" value="1">
+8企業金融服務各項收費標準
 
-因為我要當他勾選時 暫存給我1 沒勾給我0
 
-這樣我的icEntrustmentLetterFill icEntrustmentLetterCollect有需要改嗎 
+<!-- 約據-企業金融服務各項收費標準 (CORPORATE_FEE_SCHEDULE) 內容，外框由 ic_shell.html 提供 -->
+
+<!-- ic 開頭的 class 是共用欄位：由頁面上的資料帶入，說明見 individualContractConfig.js 的「個別契約-共用欄位」 -->
+
+<div class="entrustmentPersonList my-3">
+    <span>※特別協議條款：本案貸款</span>
+</div>
+
+<div class="form-group form-inline my-1 ml-4">
+    <label class="form-check-label ml-3">
+        <input type="checkbox" class="form-check-input mr-2 checkNonIndividual">
+        非個人信用貸款，
+    </label>
+    <input type="text" class="form-control mx-2 col-9 nonIndividualText">
+</div>
+
+<div class="form-group form-inline my-1 ml-4">
+    <label class="form-check-label ml-3">
+        <input type="checkbox" class="form-check-input mr-2 checkIndividual">
+        是個人信用貸款，
+    </label>
+    <input type="text" class="form-control mx-2 col-9 individualText">
+</div>
+
+<div class="entrustmentPersonList mt-5 mb-3">
+    <span>※本案實際收取費用：</span>
+</div>
+
+<div class="form-group form-inline my-1 ml-4">
+    <label class="form-check-label ml-3">
+        <input type="checkbox" class="form-check-input mr-2 checkSetup">
+        開辦費／帳戶管理費：
+    </label>
+    <input type="text" class="form-control mx-2 col-9 setupText">
+</div>
+
+<div class="form-group form-inline my-1 ml-4">
+    <label class="form-check-label ml-3">
+        <input type="checkbox" class="form-check-input mr-2 checkCredit">
+        徵信費：
+    </label>
+    <input type="text" class="form-control mx-2 col-9 creditText">
+</div>
+
+<div class="form-group form-inline my-1 ml-4">
+    <label class="form-check-label ml-3">
+        <input type="checkbox" class="form-check-input mr-2 checkManagement">
+        管理費：
+    </label>
+    <input type="text" class="form-control mx-2 col-9 managementText">
+</div>
+
+<div class="form-group form-inline my-1 ml-4">
+    <label class="form-check-label ml-3">
+        <input type="checkbox" class="form-check-input mr-2 checkAccount">
+        帳戶管理費：
+    </label>
+    <input type="text" class="form-control mx-2 col-9 accountText">
+</div>
+
+<div class="form-group form-inline my-1 ml-4">
+    <label class="form-check-label ml-3">
+        <input type="checkbox" class="form-check-input mr-2 checkChange">
+        變更手續費：
+    </label>
+    <input type="text" class="form-control mx-2 col-9 changeText">
+</div>
+
+<div class="form-group form-inline my-1 ml-4">
+    <label class="form-check-label ml-3">
+        <input type="checkbox" class="form-check-input mr-2 checkPenalty">
+        違約金：
+    </label>
+    <input type="text" class="form-control mx-2 col-9 penaltyText">
+</div>
+
+<div class="form-group form-inline my-1 ml-4">
+    <input type="checkbox" class="form-check-input ml-3 checkOther">
+    <input type="text" class="form-control mx-2 col-9 otherText">
+</div>
+
+<div class="form-group form-inline my-2 mt-4">
+    <span>※本約定書簽章：</span>
+    <span class="ml-1">( 章*</span>
+    <input type="text" class="form-control mx-2 seal1 col-1" value="" maxlength="2">)
+</div>
+
+
+//8企業金融服務各項收費標準-預設->簽章「章*1」
+function icCorporateFeeScheduleInit($card) {
+    $card.find(".nonIndividualText").first().val("借款額度新臺幣     元整。");
+    $card.find(".individualText").first().val("借款額度新臺幣     元整，總費用年百分率為   %（基準日：   年   月   日）。");
+    $card.find(".creditText").first().val("以新臺幣     元計收。");
+    $card.find(".managementText").first().val("依每筆收買應收帳款金額     %以上計收。");
+    $card.find(".accountText").first().val("每（筆、案）融資新臺幣     元。");
+    $card.find(".changeText").first().val("以新臺幣     元計收。");
+    $card.find(".penaltyText").first().val("依提前清償金額     %以上計收。");
+    $card.find(".seal1").first().val("1");
+}
+
+//8企業金融服務各項收費標準-回填（val 為下行的 data）
+function icCorporateFeeScheduleFill($card, val) { 
+    
+}
+
+//8企業金融服務各項收費標準-暫存取值（S060001037 的 data）
+function icCorporateFeeScheduleCollect($card) { 
+    return {
+        "checkNonIndividual": $card.find(".checkNonIndividual").is(":checked") ? "1" : "0",
+        "nonIndividual": $card.find(".nonIndividualText").val() || "",
+        "checkIndividual": $card.find(".checkIndividual").is(":checked") ? "1" : "0",
+        "individual": $card.find(".individualText").val() || "",
+        "checkSetup": $card.find(".checkSetup").is(":checked") ? "1" : "0",
+        "setup": $card.find(".setupText").val() || "",
+        "checkCredit": $card.find(".checkCredit").is(":checked") ? "1" : "0",
+        "credit": $card.find(".creditText").val() || "",
+        "checkManagement": $card.find(".checkManagement").is(":checked") ? "1" : "0",
+        "management": $card.find(".managementText").val() || "",
+        "checkAccount": $card.find(".checkAccount").is(":checked") ? "1" : "0",
+        "account": $card.find(".accountText").val() || "",
+        "checkChange": $card.find(".checkChange").is(":checked") ? "1" : "0",
+        "change": $card.find(".changeText").val() || "",
+        "checkPenalty": $card.find(".checkPenalty").is(":checked") ? "1" : "0",
+        "penalty": $card.find(".penaltyText").val() || "",
+        "checkOther": $card.find(".checkOther").is(":checked") ? "1" : "0",
+        "other": $card.find(".otherText").val() || "",
+    };
+}
