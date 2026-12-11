@@ -1,98 +1,140 @@
-上面有加了 writeBackNo: true
+這是我新的類別，想讓七跟二三四五六的input checkbox 要怎麼做 因為他沒有checkbox不知怎改
 
-CASHIER: {
-        name: "本票及授權書",
-        categories: ["BASIC"],
-        writeBackNo: true,//S060001037 暫存成功後，回傳的 no 寫回卡片，見 icWriteBackNo
-        init: icCashiersInit,
-        fill: icCashiersFill,
-        collect: icCashiersCollect
-    },
-    CREDIT_AGREEMENT: {
-        name: "授信約定書",
-        categories: ["BASIC"],
-        writeBackNo: true,//S060001037 暫存成功後，回傳的 no 寫回卡片，見 icWriteBackNo
-        idIsIdentityNo: true,//S060001036 下行的 data.id 是身分別 no，見 icResolveIdentityNo
-        init: icCreditAgreementInit,
-        fill: icCreditAgreementFill,
-        collect: icCreditAgreementCollect
-    },
-JOINT_GUARANTEE_FIXED_TERM: {
-        name: "連帶保證書（定有期間）",
-        categories: ["BASIC"],
-        writeBackNo: true,
-        idIsIdentityNo: true,
-        init: icJointGuaranteeFixedTermInit,
-        fill: icJointGuaranteeFixedTermFill,
-        collect: icJointGuaranteeFixedTermCollect
-    },
-    JOINT_GUARANTEE_INDEFINITE: {
-        name: "連帶保證書（未定期間）",
-        categories: ["BASIC"],
-        writeBackNo: true,
-        idIsIdentityNo: true,
-        fill: icJointGuaranteeIndefiniteFill,
-        collect: icJointGuaranteeIndefiniteCollect
-    },
-    LOAN_RECEIPT: {
-        name: "借據",
-        categories: ["BASIC"],
-        writeBackNo: true,
-        idIsIdentityNo: true,
-        fill: icLoanReceiptFill,
-        collect: icLoanReceiptCollect
-    },
+<div class="form-group form-inline my-2 ml-4">
+    <label class="form-check-label ml-3">
+        <input type="checkbox" class="form-check-input mr-2 checkPenalty">
+        六、土地抵押切結（擔保品為土地者，請務必勾選本項）
+    </label>
+</div>
+
+<div class="form-group form-inline my-2 ml-4">
+    <span class="ml-3">七、提供抵押之擔保品未來之計畫（請務必擇一勾選）</span>
+</div>
 
 
+完整html
 
+<div class="loanReceiptPersonList my-3">
+    <!-- 第一組：把「立切結書人」與「統一編號/身分證字號」包在同一個 .icPersonGroup 內，共用程式才能帶出 .icPersonAddress -->
+    <div class="icPersonGroup loanGuRow">
+        <div class="form-group form-inline my-3">
+            <span class="mr-2">立切結書人（甲方）：</span>
+            <select class="form-control mr-2 icPerson">
+                <option value="">請選擇</option>
+            </select>
+            <input type="text" class="form-control col-3 icPersonName" value="" disabled>
+            <button type="button" class="ml-2 btn btn-info addGuPersonAddressBtn" onclick="addGuPersonAddressBtn(this)">+</button>
+        </div>
 
-那為什麼我暫存跟取出的no值包含裡面的資料順序會不一樣?
+        <div class="form-group form-inline my-3">
+            <span class="mr-2">統一編號/身分證字號：</span>
+            <input type="text" class="form-control col-3 icIdNo" disabled>
+        </div>
+    </div>
+</div>
 
-{
-  "no": "3B885A1B-6EE8-F111-876B-F40270B70265",
-  "icType": "CREDIT_AGREEMENT",
-  "index": "1",
-  "seal1": "4",
-  "data": {
-    "id": "CI2026042000002",
-    "year": "110",
-    "month": "6",
-    "day": "6",
-    "seal2": "2"
-  }
-},
-{
-  "no": "F58C6442-92F3-F111-876B-F40270B70265",
-  "icType": "CREDIT_AGREEMENT",
-  "index": "2",
-  "seal1": "4",
-  "data": {
-    "id": "CI2026050400007",
-    "year": "99",
-    "month": "12",
-    "day": "12",
-    "seal2": "2"
-  }
-},
+<div class="loanReceiptPersonList my-3">
+    <!-- 第一組：把「立切結書人」與「統一編號/身分證字號」包在同一個 .icPersonGroup 內，共用程式才能帶出 .icPersonAddress -->
+    <div class="icPersonGroup loanGuRow">
+        <div class="form-group form-inline my-3">
+            <span class="mr-2">立切結書人（乙方）：</span>
+        </div>
 
-但是no值包含裡面的資料順序不一 可是畫面還是正常顯示 這是後端給值的問題 還是我有什麼前端程式沒注意到的嗎
+        <div class="form-group form-inline my-3">
+            <span class="mr-2">姓名：</span>
+            <input type="text" class="form-control col-3 icIdNo" disabled>
+            <button type="button" class="ml-2 btn btn-info addGuPersonAddressBtn" onclick="addGuPersonAddressBtn(this)">+</button>
+        </div>
 
+        <div class="form-group form-inline my-3">
+            <span class="mr-2">統一編號/身分證字號：</span>
+            <input type="text" class="form-control col-3 icIdNo" disabled>
+        </div>
+    </div>
+</div>
 
+<div class="form-group form-inline my-3">
+    <span>土地地號：</span>
+    <input type="text" class="form-control mx-2 col-9 landNum">
+</div>
 
+<div class="form-group form-inline my-3">
+    <span>建築物建號、門牌：</span>
+    <input type="text" class="form-control mx-2 col-9 buildNum">
+</div>
 
-/**
- * S060001037 暫存成功後，把回傳的 no 寫回卡片外框的 .no，下一次暫存才會帶上 no（否則同一畫面再暫存會送空的 no）
- * 只處理設定有 writeBackNo 的類別；以 icType + index（類別內序號＝畫面標題上的序號）對應畫面上的卡片
- * 回傳的 no 是空的、或找不到對應的卡片時略過
- * @param {Array} individualContracts S060001037 回傳的 result.individualContracts [{ no, icType, index, ... }]
- */
-function icWriteBackNo(individualContracts) {
-    $.each(individualContracts || [], function (i, val) {
-        const conf = val ? individualContractConfig[val.icType] : null;
-        if (!conf || !conf.writeBackNo || !val.no) { return; }
-        const index = icParseIndex(val.index);
-        if (index === null || index < 1) { return; }
-        const $card = $(`#indivdualCtableDiv .indivdualC_TableList[data-ictype='${val.icType}']`).eq(index - 1);
-        $card.find(".no").first().val(val.no);
-    });
-}
+<div class="form-group form-inline my-2 ml-4">
+    <label class="form-check-label ml-3">
+        <input type="checkbox" class="form-check-input mr-2 checkSetup">
+        二、無租賃、出借及被第三人佔有切結：
+    </label>
+    <input type="text" class="form-control mx-2 col-5 setupText">
+</div>
+
+<div class="form-group form-inline my-2 ml-4">
+    <label class="form-check-label ml-3">
+        <input type="checkbox" class="form-check-input mr-2 checkCredit">
+        三、租賃切結：
+    </label>
+    <input type="text" class="form-control mx-2 col-5 creditText">
+</div>
+
+<div class="form-group form-inline my-2 ml-4">
+    <label class="form-check-label ml-3">
+        <input type="checkbox" class="form-check-input mr-2 checkManagement">
+        四、不動產提供他人無償使用切結：
+    </label>
+    <input type="text" class="form-control mx-2 col-5 managementText">
+</div>
+
+<div class="form-group form-inline my-2 ml-4">
+    <label class="form-check-label ml-5">
+        <input type="checkbox" class="form-check-input ml-4 checkAccount">
+        甲方暫時無償提供前開不動產予
+    </label>
+    <input type="text" class="form-control mx-2 col-3 accountText" disabled>
+</div>
+
+<div class="form-group form-inline my-2 ml-4">
+    <label class="form-check-label ml-3">
+        <input type="checkbox" class="form-check-input mr-2 checkChange">
+        五、未保存登記建物合併提供抵押切結：
+    </label>
+    <input type="text" class="form-control mx-2 col-5 changeText">
+</div>
+
+<div class="form-group form-inline my-2 ml-4">
+    <label class="form-check-label ml-3">
+        <input type="checkbox" class="form-check-input mr-2 checkPenalty">
+        六、土地抵押切結（擔保品為土地者，請務必勾選本項）
+    </label>
+</div>
+
+<div class="form-group form-inline my-2 ml-4">
+    <span class="ml-3">七、提供抵押之擔保品未來之計畫（請務必擇一勾選）</span>
+</div>
+
+<div class="form-group form-inline my-2 ml-4">
+    <label class="form-check-label ml-5">
+        <input type="radio" class="form-check-input mr-2 checkPenalty">
+        1.非以出售為目的
+    </label>
+</div>
+
+<div class="form-group form-inline my-2 ml-4">
+    <label class="form-check-label ml-5">
+        <input type="radio" class="form-check-input mr-2 checkPenalty">
+        2.以出售為目的
+    </label>
+</div>
+
+<div class="form-group form-inline my-3">
+    <span class="mr-2">帳號：</span>
+    <input type="text" class="form-control col-3 icAccountNo" value="" disabled>
+</div>
+
+<div class="form-group form-inline my-2 mt-4">
+    <span>※本約定書簽章：</span>
+    <span class="ml-1">( 章*</span>
+    <input type="text" class="form-control mx-2 seal1 col-1" value="" maxlength="2">)
+</div>
