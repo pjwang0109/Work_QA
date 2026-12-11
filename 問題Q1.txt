@@ -1,3 +1,85 @@
+上面有加了 writeBackNo: true
+
+CASHIER: {
+        name: "本票及授權書",
+        categories: ["BASIC"],
+        writeBackNo: true,//S060001037 暫存成功後，回傳的 no 寫回卡片，見 icWriteBackNo
+        init: icCashiersInit,
+        fill: icCashiersFill,
+        collect: icCashiersCollect
+    },
+    CREDIT_AGREEMENT: {
+        name: "授信約定書",
+        categories: ["BASIC"],
+        writeBackNo: true,//S060001037 暫存成功後，回傳的 no 寫回卡片，見 icWriteBackNo
+        idIsIdentityNo: true,//S060001036 下行的 data.id 是身分別 no，見 icResolveIdentityNo
+        init: icCreditAgreementInit,
+        fill: icCreditAgreementFill,
+        collect: icCreditAgreementCollect
+    },
+JOINT_GUARANTEE_FIXED_TERM: {
+        name: "連帶保證書（定有期間）",
+        categories: ["BASIC"],
+        writeBackNo: true,
+        idIsIdentityNo: true,
+        init: icJointGuaranteeFixedTermInit,
+        fill: icJointGuaranteeFixedTermFill,
+        collect: icJointGuaranteeFixedTermCollect
+    },
+    JOINT_GUARANTEE_INDEFINITE: {
+        name: "連帶保證書（未定期間）",
+        categories: ["BASIC"],
+        writeBackNo: true,
+        idIsIdentityNo: true,
+        fill: icJointGuaranteeIndefiniteFill,
+        collect: icJointGuaranteeIndefiniteCollect
+    },
+    LOAN_RECEIPT: {
+        name: "借據",
+        categories: ["BASIC"],
+        writeBackNo: true,
+        idIsIdentityNo: true,
+        fill: icLoanReceiptFill,
+        collect: icLoanReceiptCollect
+    },
+
+
+
+
+那為什麼我暫存跟取出的no值包含裡面的資料順序會不一樣?
+
+{
+  "no": "3B885A1B-6EE8-F111-876B-F40270B70265",
+  "icType": "CREDIT_AGREEMENT",
+  "index": "1",
+  "seal1": "4",
+  "data": {
+    "id": "CI2026042000002",
+    "year": "110",
+    "month": "6",
+    "day": "6",
+    "seal2": "2"
+  }
+},
+{
+  "no": "F58C6442-92F3-F111-876B-F40270B70265",
+  "icType": "CREDIT_AGREEMENT",
+  "index": "2",
+  "seal1": "4",
+  "data": {
+    "id": "CI2026050400007",
+    "year": "99",
+    "month": "12",
+    "day": "12",
+    "seal2": "2"
+  }
+},
+
+但是no值包含裡面的資料順序不一 可是畫面還是正常顯示 這是後端給值的問題 還是我有什麼前端程式沒注意到的嗎
+
+
+
+
 /**
  * S060001037 暫存成功後，把回傳的 no 寫回卡片外框的 .no，下一次暫存才會帶上 no（否則同一畫面再暫存會送空的 no）
  * 只處理設定有 writeBackNo 的類別；以 icType + index（類別內序號＝畫面標題上的序號）對應畫面上的卡片
