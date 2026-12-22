@@ -1,1 +1,140 @@
+我的mortgageSecAllName 要立即在此類別mortgageSecondName的名字有填寫時增加
+例如mortgageSecondName第一項:陳曉明 mortgageSecondName第二項:無限公司 mortgageSecondName第三項:路大貞
+那我的mortgageSecAllName就要馬上更新文字為陳曉明、無限公司、路大貞
+每個不同名字都要用、來區別 有辦法做到嗎
+而且在同類別(切結書)但有好幾個 都互相不會干擾
 
+html:
+
+<!-- 約據-切結書（不動產抵押） (MORTGAGE_AFFIDAVIT) 內容，外框由 ic_shell.html 提供 -->
+
+<!-- ic 開頭的 class 是共用欄位：由頁面上的資料帶入，說明見 individualContractConfig.js 的「個別契約-共用欄位」 -->
+
+<div class="mortgageFirstPersonList my-3">
+    <!-- 第一組：把「立切結書人」與「統一編號/身分證字號」包在同一個 .icPersonGroup 內，共用程式才能帶出 .icPersonId -->
+    <div class="icPersonGroup mortgageFirstRow">
+        <div class="form-group form-inline my-3">
+            <span class="mr-2">立切結書人（甲方）：</span>
+            <select class="form-control mr-2 icPerson">
+                <option value="">請選擇</option>
+            </select>
+            <input type="text" class="form-control col-3 icPersonName" disabled>
+            <button type="button" class="ml-2 btn btn-info addMortgageFirstPersonBtn" onclick="addMortgageFirstPersonBtn(this)">+</button>
+        </div>
+
+        <div class="form-group form-inline my-3">
+            <span class="mr-2">統一編號/身分證字號：</span>
+            <input type="text" class="form-control col-3 icPersonId" disabled>
+        </div>
+    </div>
+</div>
+
+<div class="mortgageSecondPersonList my-3">
+    <div class="mortgageSecondRow">
+        <div class="form-group form-inline my-3">
+            <span class="mr-2">立切結書人（乙方）：</span>
+        </div>
+
+        <div class="form-group form-inline my-3">
+            <span class="mr-2">姓名：</span>
+            <input type="text" class="form-control col-3 mortgageSecondName">
+            <button type="button" class="ml-2 btn btn-info addMortgageSecondPersonBtn" onclick="addMortgageSecondPersonBtn(this)">+</button>
+        </div>
+
+        <div class="form-group form-inline my-3">
+            <span class="mr-2">統一編號/身分證字號：</span>
+            <input type="text" class="form-control col-3 mortgageSecondId" style="text-transform: uppercase;" maxlength="10" oninput="strAZ09_OninputHandler(this)">
+        </div>
+    </div>
+</div>
+
+<div class="form-group form-inline my-3">
+    <span>土地地號：</span>
+    <input type="text" class="form-control mx-2 col-9 landNum">
+</div>
+
+<div class="form-group form-inline my-3">
+    <span>建築物建號、門牌：</span>
+    <input type="text" class="form-control mx-2 col-9 buildNum">
+</div>
+
+<div class="form-group form-inline my-2 ml-4">
+    <label class="form-check-label ml-3">
+        <input type="checkbox" class="form-check-input mr-2 checkbox_2_MA">
+        二、無租賃、出借及被第三人佔有切結：
+    </label>
+    <input type="text" class="form-control mx-2 col-5 memo_2_MA">
+</div>
+
+<div class="form-group form-inline my-2 ml-4">
+    <label class="form-check-label ml-3">
+        <input type="checkbox" class="form-check-input mr-2 checkbox_3_MA">
+        三、租賃切結：
+    </label>
+    <input type="text" class="form-control mx-2 col-5 memo_3_MA">
+</div>
+
+<div class="form-group form-inline my-2 ml-4">
+    <label class="form-check-label ml-3">
+        <input type="checkbox" class="form-check-input mr-2 checkbox_4_MA">
+        四、不動產提供他人無償使用切結：
+    </label>
+    <input type="text" class="form-control mx-2 col-5 memo_4_MA">
+</div>
+
+<div class="form-group form-inline my-2 ml-4">
+    <label class="form-check-label ml-5">
+        <input type="checkbox" class="form-check-input ml-4 checkbox_4_1_MA">
+        甲方暫時無償提供前開不動產予
+    </label>
+    <input type="text" class="form-control mx-2 col-3 mortgageSecAllName" disabled>
+    （以下簡稱乙方）無償使用
+</div>
+
+<div class="form-group form-inline my-2 ml-4">
+    <label class="form-check-label ml-3">
+        <input type="checkbox" class="form-check-input mr-2 checkbox_5_MA">
+        五、未保存登記建物合併提供抵押切結：
+    </label>
+    <input type="text" class="form-control mx-2 col-5 memo_5_MA">
+</div>
+
+<div class="form-group form-inline my-2 ml-4">
+    <label class="form-check-label ml-3">
+        <input type="checkbox" class="form-check-input mr-2 checkbox_6_MA">
+        六、土地抵押切結（擔保品為土地者，請務必勾選本項）
+    </label>
+</div>
+
+<div class="form-group form-inline my-2 ml-4">
+    <label class="form-check-label ml-3">
+        <input type="checkbox" class="form-check-input mr-2" style="visibility:hidden;" disabled>
+        七、提供抵押之擔保品未來之計畫（請務必擇一勾選）
+    </label>
+    <!-- <span class="ml-3">七、提供抵押之擔保品未來之計畫（請務必擇一勾選）</span> -->
+</div>
+
+<div class="form-group form-inline my-2 ml-4">
+    <label class="form-check-label ml-5">
+        <input type="radio" class="form-check-input ml-4 mr-2 checkboxNo_7_MA" name="checkbox_7_MA" value="1">
+        1.非以出售為目的
+    </label>
+</div>
+
+<div class="form-group form-inline my-2 ml-4">
+    <label class="form-check-label ml-5">
+        <input type="radio" class="form-check-input ml-4 mr-2 checkboxYes_7_MA" name="checkbox_7_MA" value="2">
+        2.以出售為目的
+    </label>
+</div>
+
+<div class="form-group form-inline my-3">
+    <span class="mr-2">帳號：</span>
+    <input type="text" class="form-control col-3 icAccountNo" disabled>
+</div>
+
+<div class="form-group form-inline my-2 mt-4">
+    <span>※本約定書簽章：</span>
+    <span class="ml-1">( 章*</span>
+    <input type="text" class="form-control mx-2 seal1 col-1" value="" maxlength="2">)
+</div>
