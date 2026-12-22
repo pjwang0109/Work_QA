@@ -1,56 +1,32 @@
-//9切結書（不動產抵押）-回填（val 為下行的 data）
-function icMortgageAffidavitFill($card, val) {
-    if (!val) { return; }
-
-    // 1. 回填立切結書人（甲方）：多筆人員陣列（共用下拉選單）
-    const $firstList = $card.find(".mortgageFirstPersonList");
-    $firstList.find(".icPersonGroup").slice(1).remove(); // 清空舊的動態列，只保留第 1 筆
-    const idList = Array.isArray(val.id) ? val.id : (val.id ? [val.id] : []);
-    idList.forEach(function (personId, idx) {
-        if (idx > 0) {
-            appendMortgageFirstPersonRow($firstList);
+// 1. 核心函式：重算「單一卡片內」所有乙方姓名，以「、」串接填入 .mortgageSecAllName
+function icRefreshMortgageSecAllName($card) {
+    const names = [];
+    $card.find(".mortgageSecondPersonList .mortgageSecondName").each(function () {
+        const name = ($(this).val() || "").trim();
+        if (name) {
+            names.push(name);
         }
-        icSetPerson($card, personId, idx);
     });
-    if (idList.length > 1) {
-        icRefreshPageFields(); // 確保動態新增的 .icPerson 下拉選單都有填入選項並帶出姓名、統編
-    }
+    $card.find(".mortgageSecAllName").val(names.join("、"));
+}
 
-    // 2. 回填立切結書人（乙方）：[{ name: "", code: "" }, ...]
-    const $secondList = $card.find(".mortgageSecondPersonList");
-    $secondList.find(".mortgageSecondRow").slice(1).remove(); // 清空舊的動態列，只保留第 1 筆
-    const id1List = Array.isArray(val.id1) ? val.id1 : [];
-    id1List.forEach(function (item, idx) {
-        if (idx > 0) {
-            appendMortgageSecondPersonRow($secondList);
-        }
-        const $row = $secondList.find(".mortgageSecondRow").eq(idx);
-        $row.find(".mortgageSecondName").val(item.name || "");
-        $row.find(".mortgageSecondId").val(item.code || "");
+// 2. 事件委派綁定（在檔案載入時執行一次，支援動態新增列與多張切結書互不干擾）
+function icBindMortgageAffidavitEvents() {
+    const cardSelector = "#indivdualCtableDiv .indivdualC_TableList[data-ictype='MORTGAGE_AFFIDAVIT']";
+
+    $(document).on("input change", `${cardSelector} .mortgageSecondName`, function () {
+        // 用 closest 找到「觸發輸入的那一張卡片」，不會動到其他張切結書
+        const $card = $(this).closest(".indivdualC_TableList");
+        icRefreshMortgageSecAllName($card);
     });
+}
+icBindMortgageAffidavitEvents();
 
-    // 3. 回填土地地號、建築物建號/門牌
-    $card.find(".landNum").val(val.evNo || "");
-    $card.find(".buildNum").val(val.buildingBn || "");
 
-    // 4. 回填二～六項 checkbox 與備註（相容字串 "1" 或布林 true）
-    $card.find(".checkbox_2_MA").prop("checked", val.checkMemo2 === "1" || val.checkMemo2 === true);
-    $card.find(".memo_2_MA").val(val.memo2 || "");
 
-    $card.find(".checkbox_3_MA").prop("checked", val.checkMemo3 === "1" || val.checkMemo3 === true);
-    $card.find(".memo_3_MA").val(val.memo3 || "");
 
-    $card.find(".checkbox_4_MA").prop("checked", val.checkMemo4 === "1" || val.checkMemo4 === true);
-    $card.find(".checkbox_4_1_MA").prop("checked", val.checkMemo4_1 === "1" || val.checkMemo4_1 === true);
-    $card.find(".memo_4_MA").val(val.memo4 || "");
-
-    $card.find(".checkbox_5_MA").prop("checked", val.checkMemo5 === "1" || val.checkMemo5 === true);
-    $card.find(".memo_5_MA").val(val.memo5 || "");
-
-    $card.find(".checkbox_6_MA").prop("checked", val.checkMemo6 === "1" || val.checkMemo6 === true);
-
-    // 5. 回填第七項 radio（搭配 Init 動態改好的 name="checkbox_7_MA_序號"）
-    if (val.checkMemo7 !== undefined && val.checkMemo7 !== "") {
-        $card.find(`input[name^='checkbox_7_MA'][value='${String(val.checkMemo7)}']`).prop("checked", true);
-    }
+function delMortgageSecondPersonBtn(obj) {
+    const $card = $(obj).closest(".indivdualC_TableList"); // 先抓卡片
+    $(obj).closest(".mortgageSecondRow").remove();         // 再刪這列
+    icRefreshMortgageSecAllName($card);                    // 立刻重算該卡片的乙方名單
 }
