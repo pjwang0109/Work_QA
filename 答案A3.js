@@ -1,9 +1,17 @@
-
 // =========================================================================
 // 約據-切結書（不動產抵押） (MORTGAGE_AFFIDAVIT)
 // =========================================================================
 
-// 0. 乙方姓名即時串接：重算「單一卡片內」所有乙方姓名，以「、」串接填入 .mortgageSecAllName
+// 0. 確保單一卡片的第七項 radio (checkbox_7_MA) 擁有獨立的 name（不依賴外部呼叫 Init）
+function ensureMortgageRadioName($card) {
+    const $radios = $card.find("input[name='checkbox_7_MA']");
+    if ($radios.length > 0) {
+        const uniqueSuffix = Date.now() + "_" + Math.floor(Math.random() * 10000);
+        $radios.attr("name", `checkbox_7_MA_${uniqueSuffix}`);
+    }
+}
+
+// 0-1. 乙方姓名即時串接：重算「單一卡片內」所有乙方姓名，以「、」串接填入 .mortgageSecAllName
 function icRefreshMortgageSecAllName($card) {
     const names = [];
     $card.find(".mortgageSecondPersonList .mortgageSecondName").each(function () {
@@ -15,25 +23,25 @@ function icRefreshMortgageSecAllName($card) {
     $card.find(".mortgageSecAllName").val(names.join("、"));
 }
 
-// 0-1. 事件委派綁定（支援動態新增列與多張卡片隔離，檔案載入時執行一次）
+// 0-2. 事件委派綁定（支援動態新增列與多張卡片隔離，檔案載入時執行一次）
 function icBindMortgageAffidavitEvents() {
     const cardSelector = "#indivdualCtableDiv .indivdualC_TableList[data-ictype='MORTGAGE_AFFIDAVIT']";
 
+    // 即時串接乙方姓名
     $(document).on("input change", `${cardSelector} .mortgageSecondName`, function () {
         const $card = $(this).closest(".indivdualC_TableList");
         icRefreshMortgageSecAllName($card);
     });
+
+    // 點選或聚焦第七項 radio 前，自動為該張卡片換上獨立的 name，防止多張卡片互相覆蓋
+    $(document).on("mousedown focus", `${cardSelector} input[name='checkbox_7_MA']`, function () {
+        const $card = $(this).closest(".indivdualC_TableList");
+        ensureMortgageRadioName($card);
+    });
 }
 icBindMortgageAffidavitEvents();
 
-// 1. 初始化：確保多張切結書卡片的第七項 radio (checkbox_7_MA) 擁有獨立的 name，避免互相覆蓋
-function icMortgageAffidavitInit($card) {
-    const uniqueSuffix = Date.now() + "_" + Math.floor(Math.random() * 10000);
-    $card.find("input[name='checkbox_7_MA']").attr("name", `checkbox_7_MA_${uniqueSuffix}`);
-}
-
-// 2. 動態建立：立切結書人（甲方）整組 HTML（第二筆起附帶刪除按鈕）
-// 注意：統一編號欄位 class 須與第一筆一致，使用 icPersonId
+// 1. 動態建立：立切結書人（甲方）整組 HTML（第二筆起附帶刪除按鈕）
 function appendMortgageFirstPersonRow($list) {
     const $row = $(`
         <div class="icPersonGroup mortgageFirstRow mt-3 pt-2 border-top">
@@ -59,7 +67,6 @@ function appendMortgageFirstPersonRow($list) {
 function addMortgageFirstPersonBtn(obj) {
     const $list = $(obj).closest(".mortgageFirstPersonList");
     appendMortgageFirstPersonRow($list);
-    // 觸發共用刷新，讓新加入的 .icPerson 下拉選單自動填入選項並綁定帶出姓名與統編
     icRefreshPageFields();
 }
 
@@ -68,7 +75,7 @@ function delMortgageFirstPersonBtn(obj) {
     $(obj).closest(".icPersonGroup").remove();
 }
 
-// 3. 動態建立：立切結書人（乙方）整組 HTML（第二筆起附帶刪除按鈕）
+// 2. 動態建立：立切結書人（乙方）整組 HTML（第二筆起附帶刪除按鈕）
 function appendMortgageSecondPersonRow($list) {
     const $row = $(`
         <div class="mortgageSecondRow mt-3 pt-2 border-top">
@@ -95,12 +102,12 @@ function addMortgageSecondPersonBtn(obj) {
 
 // 按鈕事件：刪除立切結書人（乙方）
 function delMortgageSecondPersonBtn(obj) {
-    const $card = $(obj).closest(".indivdualC_TableList"); // 先抓出所屬卡片
-    $(obj).closest(".mortgageSecondRow").remove();         // 再移除該列
-    icRefreshMortgageSecAllName($card);                    // 立刻重算該卡片的乙方總名單
+    const $card = $(obj).closest(".indivdualC_TableList");
+    $(obj).closest(".mortgageSecondRow").remove();
+    icRefreshMortgageSecAllName($card);
 }
 
-// 4. 暫存取值（S060001037 的 data）
+// 3. 暫存取值（S060001037 的 data）
 function icMortgageAffidavitCollect($card) {
     // 立切結書人（甲方）陣列
     const idList = [];
@@ -144,9 +151,12 @@ function icMortgageAffidavitCollect($card) {
     };
 }
 
-// 5. 回填（val 為下行的 data）
+// 4. 回填（val 為下行的 data）
 function icMortgageAffidavitFill($card, val) {
     if (!val) { return; }
+
+    // 先確保這張卡片的 radio name 是獨立的，再進行回填
+    ensureMortgageRadioName($card);
 
     // 回填立切結書人（甲方）
     const $firstList = $card.find(".mortgageFirstPersonList");
@@ -174,7 +184,6 @@ function icMortgageAffidavitFill($card, val) {
         $row.find(".mortgageSecondName").val(item.name || "");
         $row.find(".mortgageSecondId").val(item.code || "");
     });
-    // 回填完成後立刻更新「甲方暫時無償提供前開不動產予...」欄位
     icRefreshMortgageSecAllName($card);
 
     // 回填土地地號、建築物建號/門牌
