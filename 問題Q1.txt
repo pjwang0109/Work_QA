@@ -1,39 +1,4 @@
-這一段是我新加上去的 主要是在新增新的類別時 要帶入的資訊 但這行程式會讓我的站存後取出有問題 那要怎麼修正成在新增新的類別時帶入$guConditions.find(".collateral")資料即可
-$tableDiv.find(".landNum, .buildNum").val($guConditions.find(".collateral").first().val() || "");
+這段是什麼意思
 
-
-
-//刷新所有卡片的共用欄位（沒有用到共用欄位時不做事）
-function icRefreshPageFields() {
-    const $tableDiv = $("#indivdualCtableDiv");
-    const $groups = $tableDiv.find(".icPersonGroup");
-    const $fields = $tableDiv.find(".icBorrowerName, .icBorrowerAddress, .icCourts, .icPhone, .icFax, .icAccountNo, .icApprovalNum, .icChequesAccount");
-    
-    if ($groups.length == 0 && $fields.length == 0) { return; }
-    icWatchPageFields();
-    const list = icIdentityList();
-    $groups.each(function () {
-        icRefreshPersonGroup($(this), list);
-    });
-
-    const borrower = list.find(function (item) { return item.type == "0"; });
-    $tableDiv.find(".icBorrowerName").val(borrower ? borrower.name : "");
-    $tableDiv.find(".icBorrowerAddress").val(borrower ? borrower.address : "");
-    
-    const $source = $("#otherCommonTermsDiv");
-    const $guConditions = $("#guaranteesDiv");
-    $tableDiv.find(".icCourts").val($source.find(".courts").first().val() || "");
-    $tableDiv.find(".icPhone").val($source.find(".phone").first().val() || "");
-    $tableDiv.find(".icFax").val($source.find(".fax").first().val() || "");
-    $tableDiv.find(".icChequesAccount").val($source.find(".chequesAcc").first().val() || "");
-    $tableDiv.find(".landNum, .buildNum").val($guConditions.find(".collateral").first().val() || "");
-    
-    // 從主畫面帶入帳號
-    $tableDiv.find(".icAccountNo").val($(".opCenterAccountId").first().val() || "");
-    $tableDiv.find(".icApprovalNum").val($(".opCenterAgreeId").first().val() || "");
-
-    // 同步連帶保證書（定有期間）第一位保證人的擔保額度（涵蓋舊案回填與身分別異動）
-    $tableDiv.find(".indivdualC_TableList[data-ictype='JOINT_GUARANTEE_FIXED_TERM'], .indivdualC_TableList[data-ictype='JOINT_GUARANTEE_INDEFINITE']").each(function () {
-        icRefreshGuAmount($(this));
-    });
-}
+const $firstList = $card.find(".mortgageFirstPersonList");
+    $firstList.find(".icPersonGroup").slice(1).remove(); // 清空舊的動態列，只保留第1筆
