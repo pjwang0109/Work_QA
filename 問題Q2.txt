@@ -1,1 +1,120 @@
 
+//模板快取（存 ajax 物件，同一支模板只抓一次）
+const icTemplateCache = {};
+let icTmpSeq = 0;//建立卡片時的暫時編號，建立完會由 renumberIndividualContract 重排
+
+function icGetTemplate(name) {
+    if (!icTemplateCache[name]) {
+        icTemplateCache[name] = $.ajax(ajaxhttpIPHostHtml(IC_TEMPLATE_PATH + name + ".html"))
+            .fail(function () {
+                delete icTemplateCache[name];//失敗不快取，下次重抓
+            });
+    }
+    return icTemplateCache[name];
+}
+
+//取得類別群組容器，第一次使用時依對照表順序建立全部群組（同類別卡片放在一起）
+function icGetGroup(icType) {
+    const $tableDiv = $("#indivdualCtableDiv");
+    if ($tableDiv.children(".icGroup").length == 0) {
+        $.each(individualContractConfig, function (type) {
+            $tableDiv.append($('<div class="icGroup"></div>').attr("data-ictype", type));
+        });
+    }
+    return $tableDiv.children(`.icGroup[data-ictype="${icType}"]`);
+}
+
+/**
+ * 建立一張個別契約卡片並 append 到該類別群組
+ * @param {string} icType 類別
+ * @returns {jQuery} 卡片元素（之後的 init、回填都對這個元素操作）
+ */
+async function icCreateCard(icType) {
+    const res = await Promise.all([
+        icGetTemplate("ic_shell"),
+        icGetTemplate("ic_" + icType)
+    ]);
+    const tmpNum = "tmp" + (++icTmpSeq);
+    //字串取代只套用在外框，類別內容 HTML 原樣放入
+    const shellHtml = res[0].replace(/demo_/g, '').replace(/Numtitle/g, '').replace(/Num/g, tmpNum);
+    const $card = $("<div>").html(shellHtml).find(".indivdualC_TableList").first();
+    $card.attr("data-ictype", icType);
+    $card.find(".card-body").first().append(res[1]);
+    icGetGroup(icType).append($card);
+    return $card;
+}
+
+//依畫面順序重新編號：id、data-num、collapse 相關屬性為全域連號，標題序號依類別各自計算
+function renumberIndividualContract() {
+    const seqByType = {};
+    //直接對元素改屬性，不用 id 查找（重排過程中可能暫時有重複 id）
+    $("#indivdualCtableDiv .indivdualC_TableList").each(function (i) {
+        const num = i + 1;
+        const $card = $(this);
+        let icType = $card.attr("data-ictype");
+        //沒有類別的卡片（舊程式建立的）一律視為本票及授權書，並補上類別
+        if (!icType) {
+            icType = "CASHIER";
+            $card.attr("data-ictype", icType);
+        }
+        const conf = individualContractConfig[icType];
+        seqByType[icType] = (seqByType[icType] || 0) + 1;
+
+        const $header = $card.children(".card").children(".card-header");
+        const $section = $card.children(".card").children(".collapse");
+
+        $card.attr({ "id": "indivdualCtable" + num, "data-num": num });
+        $header.attr("id", "indivdualCheadertable" + num);
+        $header.find("h5 a").attr({
+            "data-parent": "#indivdualCtable" + num,
+            "href": "#indivdualCsectiontable" + num,
+            "aria-controls": "indivdualCsectiontable" + num
+        }).text((conf ? conf.name : "") + seqByType[icType]);
+        $section.attr({
+            "id": "indivdualCsectiontable" + num,
+            "aria-labelledby": "indivdualCheadertable" + num
+        });
+    });
+    icRenderPdfButtons();//個別契約各類別PDF按鈕跟著卡片重建
+}
+
+//執行類別的 init
+function icRunInit($card) {
+    const conf = individualContractConfig[$card.attr("data-ictype")];
+    if (conf && typeof conf.init === "function") {
+        conf.init($card);
+    }
+}
+
+//整批建立後的全域連動（只需跑一次）
+function icAfterRender() {
+    rateTypeGearing();//本票及授權書-利率型式選單
+    $(".indivdualCtable_address").val($(".address").val());//本票及授權書-本票付款地
+    icRefreshPageFields();//共用欄位（人員、其他共同條款）
+}
+
+//展開卡片
+function icShowCard($card) {
+    $card.children(".card").children(".collapse").collapse('show');
+}
+
+//約據-個別契約-新增：開啟類別選擇 MODAL
+let icSelection = {};//MODAL 的選取狀態 { icType: 份數 }，畫面一律由這個物件產生（切換大項或搜尋時列會重建，選取不會漏掉）
+
+async function addIndivdualContratc(obj) {
+    $(obj).prop("disabled", true);
+    $('#icTypeModal').remove();
+    try {
+        const html = await icGetTemplate("ic_modal");
+        const $modal = $("<div>").html(html).find("#icTypeModal");
+        icSelection = {};
+        icBuildModal($modal);
+        $('#modalAll').append($modal);
+        $modal.one('shown.bs.modal', function () {
+            $modal.find(".icSearchInput").trigger("focus");
+        });
+        $modal.modal('show');
+    } catch (e) {
+        console.error(e);
+    }
+    $(obj).prop("disabled", false);
